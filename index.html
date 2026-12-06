@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BBQ Smoker Planner</title>
+  <meta name="description" content="Plan a pellet-smoker cook: pick a cut, get a time range, work backward from dinner, estimate pellets, and keep a cook log on this device.">
+  <meta name="theme-color" content="#160e0a">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div>
+        <p class="eyebrow">Pellet cooker planner</p>
+        <h1>BBQ Smoker Planner</h1>
+      </div>
+      <p class="live-pill" id="header-status">Estimates only</p>
+    </div>
+  </header>
+
+  <nav class="tabs wrap" aria-label="App sections">
+    <button type="button" class="on" data-view="plan" id="tab-plan">Plan</button>
+    <button type="button" data-view="timeline" id="tab-timeline">Timeline</button>
+    <button type="button" data-view="log" id="tab-log">Cook log</button>
+  </nav>
+
+  <main class="wrap">
+    <section id="view-plan" class="view on"></section>
+    <section id="view-timeline" class="view" hidden></section>
+    <section id="view-log" class="view" hidden></section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Cook times and pellet amounts are estimates, not a guarantee. Keep the smoker between 225°F and 300°F, and always check doneness with a food thermometer. USDA safe minimums come from the <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart">FSIS safe-temperature chart</a>. Smoking temperature advice follows <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/smoking-meat-and-poultry">FSIS smoking guidance</a> and a <a href="https://www.usda.gov/about-usda/news/press-releases/2024/06/27/star-spangled-grilling-and-smoking-food-safety-practices-everyone-needs-know">USDA food-safety release</a>. This is an unofficial fan project, not a USDA tool. Logs stay in this browser. <a href="https://github.com/Bigo47025/smoker-planner">Source code</a> · MIT license.</p>
+  </footer>
+
+  <script src="cook.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
