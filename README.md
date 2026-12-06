@@ -1,19 +1,23 @@
 <div align="center">
 
-![Plan a 12 pound packer brisket at 250°F and work backward from dinner](docs/plan.png)
-
-[![Live](https://img.shields.io/badge/Live_app-GitHub_Pages-e8944a?style=flat-square&labelColor=160e0a)](https://bigo47025.github.io/smoker-planner/)
-[![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square&labelColor=160e0a)](LICENSE)
-
-</div>
+<a href="https://bigo47025.github.io/bbq-smoker-planner/"><img src="docs/hero.png" alt="BBQ Smoker Planner screenshot" width="100%"></a>
 
 # BBQ Smoker Planner
 
+**Pick a cut and a dinner time; it works backward to when the cook should start.**
+
+<a href="https://bigo47025.github.io/bbq-smoker-planner/"><img alt="Live demo" src="https://img.shields.io/badge/Live_demo-open-e8944a?style=for-the-badge&logo=githubpages&logoColor=white"></a>
+<img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
+<img alt="PWA" src="https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white">
+<a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-3fb950?style=for-the-badge"></a>
+
+### [Open the live app →](https://bigo47025.github.io/bbq-smoker-planner/)
+
+</div>
+
 Plan a pellet-smoker cook in your browser. Pick a cut, its weight, and the pit temperature, then get a cook-time range, wrap and rest guidance, a start time that works backward from dinner, a pellet estimate, and a wood-flavor pairing. A cook log stays on this device.
 
-**[Open the live app](https://bigo47025.github.io/smoker-planner/)**
-
-## What you can do
+## Features
 
 - Choose **packer brisket**, **beef plate ribs**, **pork butt**, **spare ribs (3-2-1)**, **baby back ribs (2-2-1)**, **pork tenderloin**, **whole chicken**, **whole turkey**, or a **salmon fillet**
 - Set the weight with large buttons and pick **225°F**, **250°F**, or **275°F**
@@ -26,17 +30,19 @@ Plan a pellet-smoker cook in your browser. Pick a cut, its weight, and the pit t
 
 The site works offline after the first visit, and it is built for a phone-sized screen.
 
-## Examples
+## Screenshots
 
 | Plan a brisket | Timeline from dinner |
 | :---: | :---: |
-| <img src="docs/plan.png" width="420" alt="Plan view for a 12 pound packer at 250°F"> | <img src="docs/timeline.png" width="420" alt="Backward timeline with start, stall, wrap, pull, and rest"> |
+| <img src="docs/screenshots/plan.png" width="420" alt="Plan view for a 12 pound packer at 250°F"> | <img src="docs/screenshots/timeline.png" width="420" alt="Backward timeline with start, stall, wrap, pull, and rest"> |
 
 | Cook log | On a phone |
 | :---: | :---: |
-| <img src="docs/log.png" width="420" alt="Invented sample cook log"> | <img src="docs/mobile.png" width="260" alt="Plan view on a phone-sized screen"> |
+| <img src="docs/screenshots/log.png" width="420" alt="Invented sample cook log"> | <img src="docs/screenshots/mobile.png" width="260" alt="Plan view on a phone-sized screen"> |
 
-## Times, temperatures, and sources
+## How it works
+
+### Times, temperatures, and sources
 
 Cook times are **estimates**, not a guarantee. They follow common barbecue rules of thumb: hours per pound on large roasts, and the well-known 3-2-1 / 2-2-1 rib methods, with those segments scaled if you cook hotter than 225°F. Weather, the cooker, thickness, and whether you wrap all change the clock. Always cook to a thermometer, not the timer.
 
@@ -63,13 +69,22 @@ This is an unofficial planner, not a USDA tool.
 
 Cook logs stay in this browser's local storage. There is no account and no server. Sample log entries are invented.
 
-## Run it yourself
+## Tech
+
+- JavaScript
+- PWA
+- No build step, no framework, no server: static files on GitHub Pages
+
+## Run locally
+
+```sh
+git clone https://github.com/Bigo47025/bbq-smoker-planner.git
+cd bbq-smoker-planner
+```
 
 No build step and no packages.
 
 ```bash
-git clone https://github.com/Bigo47025/smoker-planner
-cd smoker-planner
 python3 -m http.server 8000     # then open http://localhost:8000
 ```
 
@@ -79,17 +94,38 @@ Math tests:
 node tests/test_cook.js
 ```
 
-## Files
+## Project structure
 
-| File | What it is |
-| --- | --- |
-| `index.html`, `styles.css`, `app.js` | The page |
-| `cook.js` | Cut data, time ranges, backward scheduling, and pellet math |
-| `sw.js`, `manifest.json` | Offline cache |
-| `docs/` | Screenshots used in this README |
-| `tests/shots.js` | Headless Chrome script that captures those screenshots |
-| `tests/test_cook.js` | Checks the cook-time, pellet, and schedule math in Node |
+```text
+bbq-smoker-planner/
+├── assets/
+│   ├── css/  # styles
+│   │   └── styles.css  # The page
+│   ├── img/  # icons and images
+│   │   └── icon.svg
+│   └── js/  # app code
+│       ├── app.js  # The page
+│       └── cook.js  # Cut data, time ranges, backward scheduling, and pellet math
+├── docs/  # Screenshots used in this README
+│   ├── screenshots/  # screenshots used in this README
+│   │   ├── log.png
+│   │   ├── mobile.png
+│   │   ├── plan.png
+│   │   └── timeline.png
+│   ├── hero.png  # README hero image
+│   └── social-preview.png  # 1280×640 link preview image
+├── tests/  # automated tests
+│   ├── shots.js  # Headless Chrome script that captures those screenshots
+│   └── test_cook.js  # Checks the cook-time, pellet, and schedule math in Node
+├── index.html  # the page (GitHub Pages serves it from the repo root)
+├── LICENSE  # MIT
+├── manifest.json  # Offline cache
+├── README.md
+└── sw.js  # Offline cache
+```
 
 ## License
+
+Released under the [MIT License](LICENSE).
 
 MIT. See [LICENSE](LICENSE).

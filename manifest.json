@@ -7,6 +7,6 @@
   "theme_color": "#160e0a",
   "description": "Plan a pellet-smoker cook: time range, start time, rest, pellets, and a cook log. Data stays on this device.",
   "icons": [
-    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

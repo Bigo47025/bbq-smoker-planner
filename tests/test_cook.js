@@ -1,5 +1,5 @@
 const assert = require("assert");
-const C = require("../cook.js");
+const C = require("../assets/js/cook.js");
 
 // 12 lb packer at 250°F: 1.0–1.5 hours per pound → 12–18 hours
 const brisket = C.estimateCook("brisket", 12, 250);

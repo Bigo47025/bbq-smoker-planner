@@ -465,7 +465,7 @@
     saveJson(KEY_ACTIVE, state.active);
     if (state.notif && "Notification" in window && Notification.permission === "granted") {
       try {
-        new Notification("Smoker Planner: " + ev.title, { body: ev.detail, icon: "assets/icon.svg" });
+        new Notification("Smoker Planner: " + ev.title, { body: ev.detail, icon: "assets/img/icon.svg" });
       } catch (err) { /* some browsers block from insecure contexts */ }
     }
     if (state.view === "timeline") renderTimeline();

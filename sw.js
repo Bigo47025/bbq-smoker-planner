@@ -1,12 +1,12 @@
-const CACHE = "smoker-planner-v1";
+const CACHE = "bbq-smoker-planner-v2";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./cook.js",
-  "./app.js",
+  "./assets/css/styles.css",
+  "./assets/js/cook.js",
+  "./assets/js/app.js",
   "./manifest.json",
-  "./assets/icon.svg"
+  "./assets/img/icon.svg"
 ];
 
 self.addEventListener("install", function (e) {
