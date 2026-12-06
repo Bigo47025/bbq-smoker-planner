@@ -256,3 +256,6 @@ textarea { min-height: 100px; resize: vertical; }
   .stepper { grid-template-columns: 64px 1fr 64px; }
   .stepper button { height: 64px; }
 }
+
+/* Layout stability: reserve the first screen so content drawn by JavaScript does not push the footer up and down (CLS). */
+main{min-height:100vh;min-height:100svh}
